@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AAuth on Concordium: live demo</title>
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#1c1c1c; --muted:#666; --line:#ddd; --ok:#1f7a3a; --okbg:#e6f4ea; --bad:#a3261c; --badbg:#fbe9e7; --ref:#8a5a00; --refbg:#fff4dc; --run:#1d4ed8; --runbg:#e8efff; --code:#f2f2ef; --accent:#2b4c7e; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding:20px 24px 12px; border-bottom:1px solid var(--line); background:var(--card); }
+  h1 { font-size:22px; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0; }
+  .sub a { color:var(--accent); }
+  main { max-width:1100px; margin:0 auto; padding:16px 24px 60px; }
+  .bar { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin:12px 0 16px; }
+  select, button { font:inherit; padding:8px 12px; border-radius:6px; border:1px solid var(--line); background:#fff; }
+  button { cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:600; }
+  button:disabled { opacity:.5; cursor:default; }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:14px; }
+  .step-head { display:flex; align-items:center; gap:10px; }
+  .num { width:28px; height:28px; border-radius:50%; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; flex:none; }
+  .step-head h2 { font-size:17px; margin:0; flex:1; }
+  .cap { color:var(--muted); margin:6px 0 8px 38px; }
+  .badge { font-size:12px; font-weight:700; padding:3px 9px; border-radius:999px; text-transform:uppercase; letter-spacing:.03em; }
+  .s-waiting { background:#eee; color:#555; }
+  .s-running { background:var(--runbg); color:var(--run); }
+  .s-passed { background:var(--okbg); color:var(--ok); }
+  .s-refused { background:var(--refbg); color:var(--ref); }
+  .s-failed { background:var(--badbg); color:var(--bad); }
+  .out { margin-left:38px; }
+  .kv { display:grid; grid-template-columns: 170px 1fr; gap:4px 10px; font-size:14px; }
+  .kv div:nth-child(odd) { color:var(--muted); }
+  code, pre { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size:12.5px; }
+  pre { background:var(--code); padding:8px 10px; border-radius:6px; overflow-x:auto; white-space:pre-wrap; word-break:break-all; margin:6px 0; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; padding:1px 7px; border-radius:4px; margin-right:6px; }
+  .tag.std { background:var(--okbg); color:var(--ok); }
+  .tag.ext { background:var(--refbg); color:var(--ref); }
+  .msg { font-weight:600; margin:4px 0; }
+  .msg.ok { color:var(--ok); } .msg.bad { color:var(--bad); } .msg.ref { color:var(--ref); }
+  .spin { display:inline-block; width:14px; height:14px; border:2px solid var(--runbg); border-top-color:var(--run); border-radius:50%; animation:sp 0.8s linear infinite; vertical-align:middle; margin-right:6px; }
+  @keyframes sp { to { transform: rotate(360deg); } }
+  details summary { cursor:pointer; color:var(--accent); font-size:13px; margin-top:4px; }
+  svg text { font-family: system-ui, sans-serif; }
+  .small { font-size:13px; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>AAuth agent tokens backed by an on-chain agent registry (Concordium)</h1>
+  <p class="sub">A standard AAuth agent provider that only gives tokens to agents whose public key and "badge" (an on-chain agent registration) are live.
+  Mainnet: <a href="https://aauth.agentcards.site/.well-known/aauth-agent.json" target="_blank">aauth.agentcards.site</a> ·
+  Testnet: <a href="https://aauth-testnet.agentcards.site/.well-known/aauth-agent.json" target="_blank">aauth-testnet.agentcards.site</a></p>
+</header>
+<main>
+  <div class="grid">
+    <div class="card">
+      <h2 style="font-size:16px;margin:0 0 6px">Who talks to whom</h2>
+      <svg viewBox="0 0 520 250" width="100%" role="img" aria-label="Agent, provider, chain, resource, optional check">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b4c7e"/></marker></defs>
+        <g font-size="13" text-anchor="middle">
+          <rect x="10" y="95" width="110" height="54" rx="8" fill="#e8efff" stroke="#2b4c7e"/><text x="65" y="118" font-weight="700">Agent</text><text x="65" y="136" font-size="11">holds its own key</text>
+          <rect x="205" y="10" width="130" height="54" rx="8" fill="#fff" stroke="#2b4c7e"/><text x="270" y="33" font-weight="700">Agent provider</text><text x="270" y="51" font-size="11">this project</text>
+          <rect x="395" y="10" width="115" height="54" rx="8" fill="#fff4dc" stroke="#8a5a00"/><text x="452" y="33" font-weight="700">Chain</text><text x="452" y="51" font-size="11">key + badge registry</text>
+          <rect x="205" y="185" width="130" height="54" rx="8" fill="#e6f4ea" stroke="#1f7a3a"/><text x="270" y="208" font-weight="700">Resource</text><text x="270" y="226" font-size="11">plain AAuth (whoami)</text>
+          <rect x="395" y="185" width="115" height="54" rx="8" fill="#fff" stroke="#8a5a00" stroke-dasharray="4 3"/><text x="452" y="208" font-weight="700">Optional check</text><text x="452" y="226" font-size="11">verify-concordium</text>
+        </g>
+        <g stroke="#2b4c7e" stroke-width="1.6" fill="none" marker-end="url(#ar)">
+          <path d="M120,105 L203,45"/><path d="M335,37 L393,37"/><path d="M120,140 L203,205"/><path d="M270,183 L270,66"/><path d="M335,212 L393,212"/><path d="M452,183 L452,66"/>
+        </g>
+        <g font-size="11" fill="#444">
+          <text x="128" y="68">1 signed enrol</text><text x="340" y="30">2 read</text><text x="128" y="190">3 signed call + token</text>
+          <text x="276" y="130">4 fetch keys</text><text x="458" y="130">read</text><text x="338" y="205">optional</text>
+        </g>
+      </svg>
+      <p class="small">The resource only does standard AAuth: it fetches the provider's keys and checks the token. It has no Concordium code.</p>
+    </div>
+    <div class="card" id="mainnet">
+      <div class="step-head"><h2>Mainnet provider (read-only)</h2><span class="badge s-waiting" id="st-mainnet">waiting</span><button id="run-mainnet">Run</button></div>
+      <div class="out" style="margin-left:0" id="out-mainnet"><p class="small">Reads the live mainnet provider's metadata and keys, and which network it checks against.</p></div>
+    </div>
+  </div>
+
+  <div class="bar">
+    <label for="agent"><b>Test agent:</b></label>
+    <select id="agent"></select>
+    <button class="primary" id="runall">Run all</button>
+    <span class="small" id="whoami-state"></span>
+  </div>
+
+  <div id="steps"></div>
+  <p class="small">Everything runs live against the testnet provider and the public Concordium testnet. Private keys stay in the local demo server; tokens are shown shortened.</p>
+</main>
+
+<script>
+const STEPS = [
+  { id:'agent', n:1, title:'The agent', cap:'Our test agent has an Ed25519 key. On chain, its key is registered to an owner account, and its badge (an on-chain agent registration) points at that key. Read live from testnet.', method:'GET', url:'/api/agent', render:renderAgent },
+  { id:'enrol', n:2, title:'Enrol: the agent asks for a token', cap:'The agent signs an ordinary AAuth enrol request with its own key (HTTP Message Signatures, key sent inline). The provider checks the chain and issues a token.', method:'POST', url:'/api/enrol', render:renderEnrol },
+  { id:'token', n:3, title:'The token', cap:'A standard AAuth agent token. One extra, optional claim, "concordium", says where the badge lives. Anyone can ignore it.', method:'GET', url:'/api/token', render:renderToken },
+  { id:'call', n:4, title:'Call a resource', cap:'The agent calls the reference whoami resource, unmodified, running on this PC. whoami fetches the provider\'s keys itself and accepts the agent. It has no Concordium code.', method:'POST', url:'/api/call', render:renderCall },
+  { id:'verify', n:5, title:'Optional extra check', cap:'A verifier that wants more runs verify-concordium: a read on chain confirms the badge is still live, the owner matches, and the key is still bound.', method:'POST', url:'/api/verify', render:renderVerify },
+  { id:'revoked', n:6, title:'Revocation: a revoked agent is refused', cap:'Agent 2\'s badge was revoked on chain. The same enrol is refused, with the reason. Revoking on chain stops new tokens at once.', method:'POST', url:'/api/revoked', render:renderRevoked, noAgent:true },
+];
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pre = (o) => `<pre>${esc(typeof o === 'string' ? o : JSON.stringify(o, null, 2))}</pre>`;
+const kv = (rows) => `<div class="kv">${rows.map(([k,v]) => `<div>${esc(k)}</div><div>${v}</div>`).join('')}</div>`;
+const CLIENT_TIMEOUT = 30000;
+
+function setStatus(id, s) { const el = $('#st-'+id); el.className = 'badge s-'+s; el.textContent = s; }
+function errorBox(d) {
+  let h = `<p class="msg bad">${esc(d.error || 'failed')}</p>`;
+  if (d.rateLimited) h += `<p class="msg ref">Rate limit hit at the provider. Wait about ${esc(d.retryAfterSeconds)} s, then run again.</p>`;
+  return h;
+}
+
+async function runStep(step) {
+  const out = $('#out-'+step.id);
+  setStatus(step.id, 'running');
+  out.innerHTML = '<p><span class="spin"></span>Running…</p>';
+  const slow = setTimeout(() => { out.innerHTML = '<p><span class="spin"></span>Still running: the network is slow. Waiting up to 30 s…</p>'; }, 6000);
+  try {
+    const q = step.noAgent ? '' : ('?agent=' + $('#agent').value);
+    const r = await fetch(step.url + q, { method: step.method, signal: AbortSignal.timeout(CLIENT_TIMEOUT) });
+    const d = await r.json();
+    clearTimeout(slow);
+    const status = d.outcome || 'failed';
+    setStatus(step.id, status);
+    out.innerHTML = (d.error ? errorBox(d) : '') + (d.error && !d.response ? '' : step.render(d));
+    return status;
+  } catch (e) {
+    clearTimeout(slow);
+    setStatus(step.id, 'failed');
+    out.innerHTML = `<p class="msg bad">${e.name === 'TimeoutError' ? 'Timed out after 30 s. The network may be slow: try Run again.' : esc(e.message)}</p>`;
+    return 'failed';
+  }
+}
+
+function renderAgent(d) {
+  const b = d.badge, k = b.linkedKey, kb = d.keyBinding;
+  return kv([
+    ['AAuth name', `<code>${esc(d.aauthName)}</code>`],
+    ['Public key (x)', `<code>${esc(d.publicKey.x)}</code>`],
+    ['Badge', `#${esc(b.id)} · <b>${esc(b.status)}</b> · <a href="${esc(d.links.badgeContract)}" target="_blank">registry contract on explorer</a>`],
+    ['Owner account', `<a href="${esc(d.links.owner)}" target="_blank"><code>${esc(b.owner)}</code></a>`],
+    ['Badge points at key', k ? `${k.sameAsAgentKey ? '✅ this agent\'s key' : '❌ a different key'} · label <code>${esc(k.label)}</code>` : 'none'],
+    ['Key registration', kb ? `<b>${esc(kb.status)}</b> · ${kb.sameOwnerAsBadge ? '✅ same owner as badge' : '❌ different owner'}` : 'none'],
+    ['Read from', esc(d.readFrom)],
+  ]);
+}
+function renderEnrol(d) {
+  const ok = d.response.status === 200;
+  return (ok ? `<p class="msg ok">200: token issued for <code>${esc(d.response.body.agent)}</code>, valid ${esc(d.response.body.expires_in)} s</p>`
+             : `<p class="msg ${d.response.status === 429 ? 'ref' : 'bad'}">${esc(d.response.status)}: ${esc(d.response.body.error)} ${esc(d.response.body.reason || '')} ${esc(d.response.body.detail || '')}</p>`)
+    + (d.rateLimited ? `<p class="msg ref">Rate limited: wait about ${esc(d.retryAfterSeconds)} s.</p>` : '')
+    + (d.request ? `<details open><summary>Request sent (signature shortened)</summary>${pre(d.request.method + ' ' + d.request.url + '\n' + Object.entries(d.request.headers).map(([k,v]) => k + ': ' + v).join('\n') + '\n\n' + (d.request.body || ''))}</details>` : '')
+    + `<details><summary>Response (token shortened)</summary>${pre(d.response.body)}</details>`;
+}
+function renderToken(d) {
+  return `<p><span class="tag std">STANDARD AAuth</span>header and claims any AAuth resource checks:</p>${pre({ header: d.header, ...d.standard })}`
+    + `<p class="small">Issued ${esc(d.times.issued)} · expires ${esc(d.times.expires)} · <code>cnf.jwk</code> is the agent's own key: requests must be signed with it.</p>`
+    + `<p><span class="tag ext">OPTIONAL EXTRA</span>ignored by standard verifiers, used only by the optional check in step 5:</p>${pre(d.extra)}`
+    + `<p class="small">Signature: <code>${esc(d.signature)}</code></p>`;
+}
+function renderCall(d) {
+  const ok = d.response.status === 200;
+  const fetched = (d.resourceFetched || []);
+  return (ok ? `<p class="msg ok">200: whoami accepted the agent</p>` : `<p class="msg bad">${esc(d.response.status)}: whoami refused</p>`)
+    + pre(d.response.body)
+    + `<p><b>What whoami fetched by itself</b> to check the token:</p>`
+    + (fetched.length ? `<ul>${fetched.map(f => `<li><code>${esc(f.url)}</code> → ${esc(f.status ?? f.error)}</li>`).join('')}</ul>` : '<p class="small">No fetches recorded.</p>')
+    + `<p class="small">${esc(d.resource)}</p>`
+    + (d.request ? `<details><summary>Request sent (token and signature shortened)</summary>${pre(d.request.method + ' ' + d.request.url + '\n' + Object.entries(d.request.headers).map(([k,v]) => k + ': ' + v).join('\n'))}</details>` : '');
+}
+function renderVerify(d) {
+  const r = d.result || {};
+  const msg = r.status === 'confirmed' ? `<p class="msg ok">Confirmed on chain: badge ${esc(r.tokenId ?? '')} is live, owned by the account in the token, and the key is still bound.</p>`
+    : `<p class="msg ${r.status === 'refused' ? 'ref' : 'bad'}">${esc(r.status)}: ${esc(r.reason || '')} ${esc(r.detail || '')}</p>`;
+  return msg + pre(r);
+}
+function renderRevoked(d) {
+  const b = d.badgeOnChain || {};
+  const refused = d.response.status === 403;
+  return `<p>Badge #${esc(b.id)} on chain: <b>${esc(b.status)}</b></p>`
+    + (refused ? `<p class="msg ref">403 refused, as it should be: <code>${esc(d.response.body.reason || d.response.body.error)}</code></p>`
+               : `<p class="msg bad">Unexpected: ${esc(d.response.status)}</p>`)
+    + pre(d.response.body)
+    + (d.rateLimited ? `<p class="msg ref">Rate limited: wait about ${esc(d.retryAfterSeconds)} s.</p>` : '');
+}
+function renderMainnet(d) {
+  const p = d.networkProbe || {};
+  return kv([
+    ['Issuer', `<code>${esc(d.metadata?.issuer)}</code>`],
+    ['Name', esc(d.metadata?.name)],
+    ['Signing key (kid)', `<code>${esc(d.jwks?.keys?.[0]?.kid)}</code>`],
+    ['Checks network', p.reportedNetwork ? `<code>${esc(p.reportedNetwork)}</code> ${p.isMainnet ? '✅ Concordium mainnet' : '❌'}` : esc(p.status)],
+    ['Qualifying badges', `<b>${d.coverage.qualifying.toLocaleString()}</b> of ${d.coverage.liveBadges.toLocaleString()} live mainnet badges can get a token today, with no extra registration (scan of ${esc(d.coverage.at)})`],
+  ]) + `<p class="small">${esc(d.note)} The network was read from the provider's refusal of a throwaway key that is registered nowhere.</p>`
+    + `<details><summary>Raw metadata and keys</summary>${pre({ metadata: d.metadata, jwks: d.jwks })}</details>`;
+}
+
+async function runMainnet() {
+  setStatus('mainnet', 'running');
+  const out = $('#out-mainnet');
+  out.innerHTML = '<p><span class="spin"></span>Reading mainnet…</p>';
+  try {
+    const d = await (await fetch('/api/mainnet', { signal: AbortSignal.timeout(CLIENT_TIMEOUT) })).json();
+    setStatus('mainnet', d.outcome || 'failed');
+    out.innerHTML = d.error ? errorBox(d) : renderMainnet(d);
+  } catch (e) { setStatus('mainnet', 'failed'); out.innerHTML = `<p class="msg bad">${esc(e.message)}</p>`; }
+}
+
+function resetSteps() { for (const s of STEPS) { setStatus(s.id, 'waiting'); $('#out-'+s.id).innerHTML = ''; } }
+
+async function init() {
+  const cfg = await (await fetch('/api/config')).json();
+  const sel = $('#agent');
+  for (const id of ['a1', 'a4']) { const o = document.createElement('option'); o.value = id; o.textContent = `${cfg.agents[id].label} (badge #${cfg.agents[id].badge})`; sel.appendChild(o); }
+  sel.onchange = resetSteps;
+  $('#whoami-state').textContent = cfg.whoamiReady ? 'Local whoami: ready' : 'Local whoami: starting…';
+  $('#steps').innerHTML = STEPS.map(s => `<div class="card"><div class="step-head"><span class="num">${s.n}</span><h2>${esc(s.title)}</h2><span class="badge s-waiting" id="st-${s.id}">waiting</span><button id="run-${s.id}">Run</button></div><p class="cap">${esc(s.cap)}</p><div class="out" id="out-${s.id}"></div></div>`).join('');
+  for (const s of STEPS) $('#run-'+s.id).onclick = () => runStep(s);
+  $('#run-mainnet').onclick = runMainnet;
+  $('#runall').onclick = async () => {
+    const btn = $('#runall'); btn.disabled = true; resetSteps();
+    for (const s of STEPS) {
+      const st = await runStep(s);
+      if (st === 'failed' && ['agent','enrol'].includes(s.id)) break;
+    }
+    btn.disabled = false;
+  };
+  if (!cfg.whoamiReady) setTimeout(async () => { const c = await (await fetch('/api/config')).json(); $('#whoami-state').textContent = c.whoamiReady ? 'Local whoami: ready' : 'Local whoami: NOT running'; }, 4000);
+}
+init();
+</script>
+</body>
+</html>

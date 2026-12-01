@@ -1,0 +1,30 @@
+[Unit]
+Description=Concordium AAuth agent provider (testnet) — https://aauth-testnet.agentcards.site
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=aauth-provider
+Group=aauth-provider
+WorkingDirectory=/opt/concordium-aauth-provider
+EnvironmentFile=/etc/concordium-aauth-provider-testnet/provider.env
+ExecStart=/usr/bin/node dist/src/server.js
+Restart=on-failure
+RestartSec=5
+
+# Hardening: the service writes nothing to disk.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+ReadOnlyPaths=/etc/concordium-aauth-provider-testnet /opt/concordium-aauth-provider
+
+[Install]
+WantedBy=multi-user.target

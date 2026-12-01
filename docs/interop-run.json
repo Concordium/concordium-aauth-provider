@@ -1,0 +1,137 @@
+{
+  "provider": "https://localhost",
+  "whoami": "http://whoami.aauth.dev",
+  "steps": [
+    {
+      "name": "1a. agent-1 enrols with our provider (reference SDK createSignedFetch, Signature-Key hwk)",
+      "request": {
+        "method": "POST",
+        "url": "https://localhost/.well-known/aauth/enroll",
+        "headers": {
+          "content-digest": "sha-256=:XF9gHS6mO6SKfdUKKKxxVLKhHDPL5wueEzFFIB3921w=:",
+          "content-type": "application/json",
+          "signature": "sig=:294yZbj0zGhkS…",
+          "signature-input": "sig=(\"@method\" \"@authority\" \"@path\" \"content-type\" \"content-digest\" \"signature-key\");created=1795734518",
+          "signature-key": "sig=hwk;alg=\"Ed25519\";kty=\"OKP\";crv=\"Ed25519\";x=\"6GougF3LDasvjZzLIfMM_3_gSsKqmAFvyX6LYqMW4tY\""
+        },
+        "body": "{\"nonce\":\"1795734518171-1\"}"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "agent_token": "eyJhbGciOiJF…[redacted 963 chars]…ceo-CA",
+          "token_type": "aa-agent+jwt",
+          "expires_in": 3600,
+          "agent": "aauth:badge-1533@localhost"
+        }
+      },
+      "token_header": {
+        "alg": "Ed25519",
+        "typ": "aa-agent+jwt",
+        "kid": "bTSFTrxnjptQ2TorwkINIO219a7hNaAsd9i10hOsYZc"
+      },
+      "token_claims": {
+        "dwk": "aauth-agent.json",
+        "cnf": {
+          "jwk": {
+            "kty": "OKP",
+            "crv": "Ed25519",
+            "x": "6GougF3LDasvjZzLIfMM_3_gSsKqmAFvyX6LYqMW4tY",
+            "alg": "Ed25519"
+          }
+        },
+        "concordium": {
+          "network": "ccd:4221332d34e1694168c2a0c0b3fd0f27",
+          "owner": "4VpKv6Dnw1NmW5LjsaChZBpEepALGeGQdDgqgXmvVdz7tGt74h",
+          "badge": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9YfLGckndkUdEUNxGb",
+          "verify": "https://agent-registry-mcp.concordium.com/v1/check-badge/JyP9YfLGckndkUdEUNxGb"
+        },
+        "iss": "https://localhost",
+        "sub": "aauth:badge-1533@localhost",
+        "jti": "81fe930f-e0cb-47f3-9cca-07c702cf087d",
+        "iat": 1795734518,
+        "exp": 1795738118
+      }
+    },
+    {
+      "name": "1b. agent-1 calls whoami (reference SDK createSignedFetch, Signature-Key jwt = agent token)",
+      "request": {
+        "method": "GET",
+        "url": "http://whoami.aauth.dev/",
+        "headers": {
+          "signature": "sig=:pQiLS1xpmddMX…",
+          "signature-input": "sig=(\"@method\" \"@authority\" \"@path\" \"signature-key\");created=1795734518",
+          "signature-key": "sig=jwt;jwt=\"eyJhbGciOiJF…[redacted 963 chars]…ceo-CA\""
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "iss": "https://localhost",
+          "sub": "aauth:badge-1533@localhost"
+        }
+      }
+    },
+    {
+      "name": "5. agent-2 tries to enrol",
+      "status": 403,
+      "body": {
+        "error": "not_eligible",
+        "reason": "no_badge",
+        "registered": false,
+        "badgeActive": false
+      }
+    },
+    {
+      "name": "5. agent-3 tries to enrol",
+      "status": 403,
+      "body": {
+        "error": "not_eligible",
+        "reason": "cis8_revoked",
+        "registered": false,
+        "badgeActive": true
+      }
+    },
+    {
+      "name": "6. agent-1 token presented with a request signed by a different key",
+      "status": 401,
+      "body": {
+        "error": "signature_verification_failed"
+      },
+      "signatureError": null
+    },
+    {
+      "name": "7a. tampered token (sub changed, original signature)",
+      "status": 401,
+      "body": {
+        "error": "agent_token verification failed: signature verification failed"
+      },
+      "signatureError": null
+    },
+    {
+      "name": "7b. expired token (validly signed by our provider, exp 1 h in the past)",
+      "status": 401,
+      "body": {
+        "error": "agent_token expired"
+      },
+      "signatureError": null
+    },
+    {
+      "name": "8. optional verifier step: one testnet read (CIS-8004 agentOf) for the badge in the concordium claim",
+      "claim": {
+        "network": "ccd:4221332d34e1694168c2a0c0b3fd0f27",
+        "owner": "4VpKv6Dnw1NmW5LjsaChZBpEepALGeGQdDgqgXmvVdz7tGt74h",
+        "badge": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9YfLGckndkUdEUNxGb",
+        "verify": "https://agent-registry-mcp.concordium.com/v1/check-badge/JyP9YfLGckndkUdEUNxGb"
+      },
+      "decoded_token_id": "1533",
+      "agentOf": {
+        "status": "Active",
+        "ownerAccount": "4VpKv6Dnw1NmW5LjsaChZBpEepALGeGQdDgqgXmvVdz7tGt74h"
+      },
+      "confirmed": true
+    }
+  ],
+  "check1": true,
+  "check4": true
+}

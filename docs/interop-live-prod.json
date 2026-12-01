@@ -1,0 +1,40 @@
+{
+  "mode": "prod",
+  "provider": "https://aauth.agentcards.site",
+  "at": "2026-11-27T10:12:58.724Z",
+  "steps": [
+    {
+      "name": "B6a. agent-1 enrols at the live provider",
+      "response": {
+        "status": 200,
+        "body": {
+          "agent_token": "eyJhbGciOiJF…[redacted 995 chars]…xrLpAQ",
+          "token_type": "aa-agent+jwt",
+          "expires_in": 3600,
+          "agent": "aauth:badge-1533@aauth.agentcards.site"
+        }
+      }
+    },
+    {
+      "name": "B6b. ONE signed call from agent-1 to the production whoami",
+      "request": {
+        "method": "GET",
+        "url": "https://whoami.aauth.dev/",
+        "headers": {
+          "signature": "sig=:Bs72lIokNK8wb…",
+          "signature-input": "sig=(\"@method\" \"@authority\" \"@path\" \"signature-key\");created=1795774378",
+          "signature-key": "sig=jwt;jwt=\"eyJhbGciOiJF…[redacted 995 chars]…xrLpAQ\""
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "iss": "https://aauth.agentcards.site",
+          "sub": "aauth:badge-1533@aauth.agentcards.site"
+        },
+        "signatureError": null
+      }
+    }
+  ],
+  "B6": true
+}

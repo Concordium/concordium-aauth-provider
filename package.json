@@ -1,0 +1,38 @@
+{
+  "name": "concordium-aauth-provider",
+  "version": "0.1.0",
+  "description": "AAuth agent provider that issues standard AAuth agent tokens to agents holding a live Concordium Agent Registry (CIS-8004) badge.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "dist/src/server.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/src/server.js",
+    "dev": "node --import tsx src/server.ts",
+    "gen-key": "node --import tsx scripts/gen-key.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@concordium/web-sdk": "^12.1.0",
+    "@grpc/grpc-js": "^1.14.7",
+    "@hellocoop/httpsig": "^2.7.1",
+    "@hono/node-server": "^1.13.7",
+    "bs58check": "^4.0.0",
+    "hono": "^4.7.0",
+    "jose": "^6.0.0"
+  },
+  "devDependencies": {
+    "@aauth/agent": "^4.1.1",
+    "@aauth/resource": "^3.1.0",
+    "@types/node": "^22.10.0",
+    "bs58": "^6.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "undici": "^8.13.1",
+    "vitest": "^3.0.0"
+  }
+}

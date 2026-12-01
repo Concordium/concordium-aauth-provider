@@ -1,0 +1,11 @@
+{
+  "name": "@concordium-aauth/verify-concordium",
+  "version": "0.1.0",
+  "description": "Optional on-chain confirmation of the concordium claim in an already-verified AAuth agent token. Read-only.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "dependencies": {
+    "@concordium-aauth/chain-read": "file:../chain-read"
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "mode": "ratelimit",
+  "provider": "https://aauth-testnet.agentcards.site",
+  "at": "2026-11-27T14:23:43.246Z",
+  "steps": [
+    {
+      "name": "B5a. per-key limit: 11 signed enrolments of agent-1 within ~25 s",
+      "results": [
+        {
+          "i": 1,
+          "status": 200,
+          "retryAfter": null,
+          "body": "(token, not shown)"
+        },
+        {
+          "i": 2,
+          "status": 200,
+          "retryAfter": null,
+          "body": "(token, not shown)"
+        },
+        {
+          "i": 3,
+          "status": 200,
+          "retryAfter": null,
+          "body": "(token, not shown)"
+        },
+        {
+          "i": 4,
+          "status": 200,
+          "retryAfter": null,
+          "body": "(token, not shown)"
+        },
+        {
+          "i": 5,
+          "status": 200,
+          "retryAfter": null,
+          "body": "(token, not shown)"
+        },
+        {
+          "i": 6,
+          "status": 200,
+          "retryAfter": null,
+          "body": "(token, not shown)"
+        },
+        {
+          "i": 7,
+          "status": 200,
+          "retryAfter": null,
+          "body": "(token, not shown)"
+        },
+        {
+          "i": 8,
+          "status": 200,
+          "retryAfter": null,
+          "body": "(token, not shown)"
+        },
+        {
+          "i": 9,
+          "status": 200,
+          "retryAfter": null,
+          "body": "(token, not shown)"
+        },
+        {
+          "i": 10,
+          "status": 429,
+          "retryAfter": "20",
+          "body": {
+            "error": "rate_limited",
+            "detail": "max 10 enrolments per minute per key"
+          }
+        },
+        {
+          "i": 11,
+          "status": 429,
+          "retryAfter": "18",
+          "body": {
+            "error": "rate_limited",
+            "detail": "max 10 enrolments per minute per key"
+          }
+        }
+      ]
+    },
+    {
+      "name": "B5b. per-address limit: 14 quick unsigned POSTs to /enroll",
+      "results": [
+        {
+          "i": 1,
+          "status": 401,
+          "from": "service",
+          "sigError": "error=invalid_signature"
+        },
+        {
+          "i": 2,
+          "status": 401,
+          "from": "service",
+          "sigError": "error=invalid_signature"
+        },
+        {
+          "i": 3,
+          "status": 401,
+          "from": "service",
+          "sigError": "error=invalid_signature"
+        },
+        {
+          "i": 4,
+          "status": 401,
+          "from": "service",
+          "sigError": "error=invalid_signature"
+        },
+        {
+          "i": 5,
+          "status": 401,
+          "from": "service",
+          "sigError": "error=invalid_signature"
+        },
+        {
+          "i": 6,
+          "status": 401,
+          "from": "service",
+          "sigError": "error=invalid_signature"
+        },
+        {
+          "i": 7,
+          "status": 401,
+          "from": "service",
+          "sigError": "error=invalid_signature"
+        },
+        {
+          "i": 8,
+          "status": 401,
+          "from": "service",
+          "sigError": "error=invalid_signature"
+        },
+        {
+          "i": 9,
+          "status": 401,
+          "from": "service",
+          "sigError": "error=invalid_signature"
+        },
+        {
+          "i": 10,
+          "status": 401,
+          "from": "service",
+          "sigError": "error=invalid_signature"
+        },
+        {
+          "i": 11,
+          "status": 401,
+          "from": "service",
+          "sigError": "error=invalid_signature"
+        },
+        {
+          "i": 12,
+          "status": 429,
+          "from": "nginx",
+          "sigError": null
+        },
+        {
+          "i": 13,
+          "status": 429,
+          "from": "nginx",
+          "sigError": null
+        },
+        {
+          "i": 14,
+          "status": 429,
+          "from": "nginx",
+          "sigError": null
+        }
+      ]
+    }
+  ]
+}

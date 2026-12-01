@@ -1,0 +1,13 @@
+# Local testnet-backed run. Copy one of config/*.env.example to config/local.env
+# and generate a key first:  npm run gen-key -- keys/current.jwk
+services:
+  aauth-provider:
+    build: .
+    image: concordium-aauth-provider:local
+    env_file: config/local.env
+    environment:
+      AAUTH_SIGNING_KEY_FILE: /run/keys/current.jwk
+    volumes:
+      - ./keys:/run/keys:ro
+    ports:
+      - "127.0.0.1:8080:8080"

@@ -1,0 +1,10 @@
+node_modules
+dist
+keys
+*.jwk
+*.pem
+.env
+config/*.env
+.git
+test
+docs

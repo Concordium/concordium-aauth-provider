@@ -1,0 +1,12 @@
+{
+  "name": "@concordium-aauth/chain-read",
+  "version": "0.1.0",
+  "description": "Read-only access to Concordium's CIS-8 External Key Registry and CIS-8004 Agent Registry (schema-driven, via node gRPC).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "dependencies": {
+    "@concordium/web-sdk": "^12.1.0",
+    "bs58check": "^4.0.0"
+  }
+}

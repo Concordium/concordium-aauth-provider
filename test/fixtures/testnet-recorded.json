@@ -1,0 +1,368 @@
+{
+  "recorded_at": "2026-11-26T22:38:18.729Z",
+  "network": "ccd:4221332d34e1694168c2a0c0b3fd0f27",
+  "cis8": "12801,0",
+  "cis8004": "12802,0",
+  "namespace": "aauth:agent",
+  "key_type": "ed25519",
+  "owner": "4VpKv6Dnw1NmW5LjsaChZBpEepALGeGQdDgqgXmvVdz7tGt74h",
+  "note": "Real testnet responses for this project's own test agents (scripts/testnet/setup-agents.ts): live, revoked-badge (CIS-8004 revoke), revoked-binding (CIS-8 revoke only); random = unbound key.",
+  "keys": {
+    "e86a2e805dcb0dab2f8d9ccb21f30cff7fe04ac2aa98016fc97e8b62a316e2d6": {
+      "label": "live",
+      "token_id": "1533",
+      "ownerOfKey": {
+        "Some": [
+          {
+            "external_key": {
+              "key_type": "ed25519",
+              "namespace": "aauth:agent",
+              "public_key": [
+                "232",
+                "106",
+                "46",
+                "128",
+                "93",
+                "203",
+                "13",
+                "171",
+                "47",
+                "141",
+                "156",
+                "203",
+                "33",
+                "243",
+                "12",
+                "255",
+                "127",
+                "224",
+                "74",
+                "194",
+                "170",
+                "152",
+                "1",
+                "111",
+                "201",
+                "126",
+                "139",
+                "98",
+                "163",
+                "22",
+                "226",
+                "214"
+              ]
+            },
+            "last_updated": "2026-11-26T22:36:18.936+00:00",
+            "metadata": [
+              {
+                "key": "label",
+                "value": "aauth-provider-test-agent-1"
+              }
+            ],
+            "owner": "4VpKv6Dnw1NmW5LjsaChZBpEepALGeGQdDgqgXmvVdz7tGt74h",
+            "proof_scheme": "solana-ed25519",
+            "status": {
+              "Active": []
+            }
+          }
+        ]
+      },
+      "agentByExternalReference": {
+        "Some": [
+          {
+            "agent_uri": {
+              "None": []
+            },
+            "agent_wallet": {
+              "Some": [
+                "4VpKv6Dnw1NmW5LjsaChZBpEepALGeGQdDgqgXmvVdz7tGt74h"
+              ]
+            },
+            "external_reference": {
+              "Some": [
+                {
+                  "contract_address": {
+                    "index": "12801",
+                    "subindex": "0"
+                  },
+                  "kind": {
+                    "Cis8": [
+                      {
+                        "key_type": "ed25519",
+                        "namespace": "aauth:agent",
+                        "public_key": [
+                          "232",
+                          "106",
+                          "46",
+                          "128",
+                          "93",
+                          "203",
+                          "13",
+                          "171",
+                          "47",
+                          "141",
+                          "156",
+                          "203",
+                          "33",
+                          "243",
+                          "12",
+                          "255",
+                          "127",
+                          "224",
+                          "74",
+                          "194",
+                          "170",
+                          "152",
+                          "1",
+                          "111",
+                          "201",
+                          "126",
+                          "139",
+                          "98",
+                          "163",
+                          "22",
+                          "226",
+                          "214"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "metadata_hash": {
+              "None": []
+            },
+            "on_chain_metadata": [],
+            "owner_account": "4VpKv6Dnw1NmW5LjsaChZBpEepALGeGQdDgqgXmvVdz7tGt74h",
+            "registered_at": "2026-11-26T22:36:24.936+00:00",
+            "revocation_reason": {
+              "None": []
+            },
+            "revoked_at": {
+              "None": []
+            },
+            "status": {
+              "Active": []
+            },
+            "token_id": "fd05000000000000"
+          }
+        ]
+      }
+    },
+    "b8ce20a3a3c868dac4ce1806024699b684381d7d393190b478463126218ce1e9": {
+      "label": "revoked-badge",
+      "token_id": "1534",
+      "ownerOfKey": {
+        "Some": [
+          {
+            "external_key": {
+              "key_type": "ed25519",
+              "namespace": "aauth:agent",
+              "public_key": [
+                "184",
+                "206",
+                "32",
+                "163",
+                "163",
+                "200",
+                "104",
+                "218",
+                "196",
+                "206",
+                "24",
+                "6",
+                "2",
+                "70",
+                "153",
+                "182",
+                "132",
+                "56",
+                "29",
+                "125",
+                "57",
+                "49",
+                "144",
+                "180",
+                "120",
+                "70",
+                "49",
+                "38",
+                "33",
+                "140",
+                "225",
+                "233"
+              ]
+            },
+            "last_updated": "2026-11-26T22:36:30.936+00:00",
+            "metadata": [
+              {
+                "key": "label",
+                "value": "aauth-provider-test-agent-2"
+              }
+            ],
+            "owner": "4VpKv6Dnw1NmW5LjsaChZBpEepALGeGQdDgqgXmvVdz7tGt74h",
+            "proof_scheme": "solana-ed25519",
+            "status": {
+              "Active": []
+            }
+          }
+        ]
+      },
+      "agentByExternalReference": {
+        "None": []
+      }
+    },
+    "3c3bbd72eb2a3cc808cceef8b319f0c3dc6a2c513ee6093eaddc9bcbd315f6cd": {
+      "label": "revoked-binding",
+      "token_id": "1535",
+      "ownerOfKey": {
+        "Some": [
+          {
+            "external_key": {
+              "key_type": "ed25519",
+              "namespace": "aauth:agent",
+              "public_key": [
+                "60",
+                "59",
+                "189",
+                "114",
+                "235",
+                "42",
+                "60",
+                "200",
+                "8",
+                "204",
+                "238",
+                "248",
+                "179",
+                "25",
+                "240",
+                "195",
+                "220",
+                "106",
+                "44",
+                "81",
+                "62",
+                "230",
+                "9",
+                "62",
+                "173",
+                "220",
+                "155",
+                "203",
+                "211",
+                "21",
+                "246",
+                "205"
+              ]
+            },
+            "last_updated": "2026-11-26T22:37:00.936+00:00",
+            "metadata": [
+              {
+                "key": "label",
+                "value": "aauth-provider-test-agent-3"
+              }
+            ],
+            "owner": "4VpKv6Dnw1NmW5LjsaChZBpEepALGeGQdDgqgXmvVdz7tGt74h",
+            "proof_scheme": "solana-ed25519",
+            "status": {
+              "Revoked": []
+            }
+          }
+        ]
+      },
+      "agentByExternalReference": {
+        "Some": [
+          {
+            "agent_uri": {
+              "None": []
+            },
+            "agent_wallet": {
+              "Some": [
+                "4VpKv6Dnw1NmW5LjsaChZBpEepALGeGQdDgqgXmvVdz7tGt74h"
+              ]
+            },
+            "external_reference": {
+              "Some": [
+                {
+                  "contract_address": {
+                    "index": "12801",
+                    "subindex": "0"
+                  },
+                  "kind": {
+                    "Cis8": [
+                      {
+                        "key_type": "ed25519",
+                        "namespace": "aauth:agent",
+                        "public_key": [
+                          "60",
+                          "59",
+                          "189",
+                          "114",
+                          "235",
+                          "42",
+                          "60",
+                          "200",
+                          "8",
+                          "204",
+                          "238",
+                          "248",
+                          "179",
+                          "25",
+                          "240",
+                          "195",
+                          "220",
+                          "106",
+                          "44",
+                          "81",
+                          "62",
+                          "230",
+                          "9",
+                          "62",
+                          "173",
+                          "220",
+                          "155",
+                          "203",
+                          "211",
+                          "21",
+                          "246",
+                          "205"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "metadata_hash": {
+              "None": []
+            },
+            "on_chain_metadata": [],
+            "owner_account": "4VpKv6Dnw1NmW5LjsaChZBpEepALGeGQdDgqgXmvVdz7tGt74h",
+            "registered_at": "2026-11-26T22:36:48.936+00:00",
+            "revocation_reason": {
+              "None": []
+            },
+            "revoked_at": {
+              "None": []
+            },
+            "status": {
+              "Active": []
+            },
+            "token_id": "ff05000000000000"
+          }
+        ]
+      }
+    },
+    "6bedc8a2c85943a1701eab031f85593adb95b31948b2113c5801c9226faba714": {
+      "label": "random",
+      "ownerOfKey": {
+        "None": []
+      },
+      "agentByExternalReference": {
+        "None": []
+      }
+    }
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "provider": "https://aauth.agentcards.site",
+  "at": "2026-11-27T14:37:12.396Z",
+  "steps": [
+    {
+      "name": "C3. unsigned POST to /enroll",
+      "status": 401,
+      "signatureError": "error=invalid_signature",
+      "body": "{\"error\":\"invalid_signature\",\"detail\":\"missing Signature, Signature-Input or Signature-Key\"}"
+    },
+    {
+      "name": "C3. signed request from a fresh, unregistered key",
+      "status": 403,
+      "body": {
+        "error": "not_eligible",
+        "reason": "not_bound",
+        "registered": false,
+        "badgeActive": false,
+        "detail": "no CIS-8 binding for this key under aauth:agent, ccd:9dd9ca4d19e9393877d2c44b70f89acb; if it is registered under another namespace, send a badge hint"
+      },
+      "retryAfter": null,
+      "signatureError": null
+    },
+    {
+      "name": "C3. Agent 1's testnet key at the mainnet address",
+      "status": 403,
+      "body": {
+        "error": "not_eligible",
+        "reason": "not_bound",
+        "registered": false,
+        "badgeActive": false,
+        "detail": "no CIS-8 binding for this key under aauth:agent, ccd:9dd9ca4d19e9393877d2c44b70f89acb; if it is registered under another namespace, send a badge hint"
+      },
+      "retryAfter": null,
+      "signatureError": null
+    },
+    {
+      "name": "C3. per-key limit: enrolments 2–11 from the same unregistered key within a minute",
+      "results": [
+        {
+          "i": 2,
+          "status": 403,
+          "retryAfter": null,
+          "error": "not_eligible"
+        },
+        {
+          "i": 3,
+          "status": 403,
+          "retryAfter": null,
+          "error": "not_eligible"
+        },
+        {
+          "i": 4,
+          "status": 403,
+          "retryAfter": null,
+          "error": "not_eligible"
+        },
+        {
+          "i": 5,
+          "status": 403,
+          "retryAfter": null,
+          "error": "not_eligible"
+        },
+        {
+          "i": 6,
+          "status": 403,
+          "retryAfter": null,
+          "error": "not_eligible"
+        },
+        {
+          "i": 7,
+          "status": 403,
+          "retryAfter": null,
+          "error": "not_eligible"
+        },
+        {
+          "i": 8,
+          "status": 403,
+          "retryAfter": null,
+          "error": "not_eligible"
+        },
+        {
+          "i": 9,
+          "status": 403,
+          "retryAfter": null,
+          "error": "not_eligible"
+        },
+        {
+          "i": 10,
+          "status": 403,
+          "retryAfter": null,
+          "error": "not_eligible"
+        },
+        {
+          "i": 11,
+          "status": 429,
+          "retryAfter": "38",
+          "error": "rate_limited"
+        }
+      ]
+    },
+    {
+      "name": "C3. per-address limit: 14 quick unsigned POSTs",
+      "results": [
+        {
+          "i": 1,
+          "status": 401,
+          "from": "service"
+        },
+        {
+          "i": 2,
+          "status": 401,
+          "from": "service"
+        },
+        {
+          "i": 3,
+          "status": 401,
+          "from": "service"
+        },
+        {
+          "i": 4,
+          "status": 401,
+          "from": "service"
+        },
+        {
+          "i": 5,
+          "status": 401,
+          "from": "service"
+        },
+        {
+          "i": 6,
+          "status": 401,
+          "from": "service"
+        },
+        {
+          "i": 7,
+          "status": 401,
+          "from": "service"
+        },
+        {
+          "i": 8,
+          "status": 401,
+          "from": "service"
+        },
+        {
+          "i": 9,
+          "status": 401,
+          "from": "service"
+        },
+        {
+          "i": 10,
+          "status": 401,
+          "from": "service"
+        },
+        {
+          "i": 11,
+          "status": 401,
+          "from": "service"
+        },
+        {
+          "i": 12,
+          "status": 429,
+          "from": "nginx"
+        },
+        {
+          "i": 13,
+          "status": 429,
+          "from": "nginx"
+        },
+        {
+          "i": 14,
+          "status": 429,
+          "from": "nginx"
+        }
+      ]
+    }
+  ]
+}

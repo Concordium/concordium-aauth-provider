@@ -1,0 +1,228 @@
+{
+  "mode": "local",
+  "provider": "https://aauth-testnet.agentcards.site",
+  "at": "2026-11-27T14:23:23.332Z",
+  "steps": [
+    {
+      "name": "B3a. agent-1 enrols at the live provider (reference SDK, Signature-Key hwk)",
+      "request": {
+        "method": "POST",
+        "url": "https://aauth-testnet.agentcards.site/.well-known/aauth/enroll",
+        "headers": {
+          "content-digest": "sha-256=:IiGq/FJwwN5y7luWzqmIDyvbOK725D/JccFhwy8FHrw=:",
+          "content-type": "application/json",
+          "signature": "sig=:69Ji5xBzt2Mgn…",
+          "signature-input": "sig=(\"@method\" \"@authority\" \"@path\" \"content-type\" \"content-digest\" \"signature-key\");created=1795789403",
+          "signature-key": "sig=hwk;alg=\"Ed25519\";kty=\"OKP\";crv=\"Ed25519\";x=\"6GougF3LDasvjZzLIfMM_3_gSsKqmAFvyX6LYqMW4tY\""
+        },
+        "body": "{\"nonce\":\"1795789403332-1-0\"}"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "agent_token": "eyJhbGciOiJF…[redacted 1091 chars]…htAEBg",
+          "token_type": "aa-agent+jwt",
+          "expires_in": 3600,
+          "agent": "aauth:badge-1533@aauth-testnet.agentcards.site"
+        }
+      },
+      "token_header": {
+        "alg": "Ed25519",
+        "typ": "aa-agent+jwt",
+        "kid": "7KoKBgoW1sKt2UPGjtzavhBSps7SpDsRCcLyU1U7wbk"
+      },
+      "token_claims": {
+        "dwk": "aauth-agent.json",
+        "cnf": {
+          "jwk": {
+            "kty": "OKP",
+            "crv": "Ed25519",
+            "x": "6GougF3LDasvjZzLIfMM_3_gSsKqmAFvyX6LYqMW4tY",
+            "alg": "Ed25519"
+          }
+        },
+        "concordium": {
+          "network": "ccd:4221332d34e1694168c2a0c0b3fd0f27",
+          "owner": "4VpKv6Dnw1NmW5LjsaChZBpEepALGeGQdDgqgXmvVdz7tGt74h",
+          "badge": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9YfLGckndkUdEUNxGb",
+          "cis8": {
+            "namespace": "aauth:agent",
+            "key_type": "ed25519"
+          },
+          "verify": "https://agent-registry-mcp.concordium.com/v1/check-badge/JyP9YfLGckndkUdEUNxGb"
+        },
+        "iss": "https://aauth-testnet.agentcards.site",
+        "sub": "aauth:badge-1533@aauth-testnet.agentcards.site",
+        "jti": "d91da83d-e12a-4a82-8139-d18572d1e44d",
+        "iat": 1795789403,
+        "exp": 1795793003
+      }
+    },
+    {
+      "name": "B3b. agent-1 calls the LOCAL unmodified whoami (Signature-Key jwt = live token)",
+      "request": {
+        "method": "GET",
+        "url": "http://whoami.aauth.dev/ (mapped to 127.0.0.1 in this process)",
+        "headers": {
+          "signature": "sig=:VndbqUuuPPBfw…",
+          "signature-input": "sig=(\"@method\" \"@authority\" \"@path\" \"signature-key\");created=1795789403",
+          "signature-key": "sig=jwt;jwt=\"eyJhbGciOiJF…[redacted 1091 chars]…htAEBg\""
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "iss": "https://aauth-testnet.agentcards.site",
+          "sub": "aauth:badge-1533@aauth-testnet.agentcards.site"
+        }
+      }
+    },
+    {
+      "name": "R10a. agent-4 (CIS-8 namespace solana:5eykt…, no aauth:agent) enrols with a badge hint",
+      "request": {
+        "method": "POST",
+        "url": "https://aauth-testnet.agentcards.site/.well-known/aauth/enroll",
+        "body": "{\"nonce\":\"1795789404422-4-1\",\"hint\":{\"badge\":1546}}"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "agent_token": "eyJhbGciOiJF…[redacted 1128 chars]…t5ADAg",
+          "token_type": "aa-agent+jwt",
+          "expires_in": 3600,
+          "agent": "aauth:badge-1546@aauth-testnet.agentcards.site"
+        }
+      },
+      "token_claims": {
+        "dwk": "aauth-agent.json",
+        "cnf": {
+          "jwk": {
+            "kty": "OKP",
+            "crv": "Ed25519",
+            "x": "mFeaF1J1x1GJ3CfZ0TYBQHR3dKWF1SC_qKU4D_BTddo",
+            "alg": "Ed25519"
+          }
+        },
+        "concordium": {
+          "network": "ccd:4221332d34e1694168c2a0c0b3fd0f27",
+          "owner": "4VpKv6Dnw1NmW5LjsaChZBpEepALGeGQdDgqgXmvVdz7tGt74h",
+          "badge": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9U5NVefUCKSgWKYUFR",
+          "cis8": {
+            "namespace": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+            "key_type": "ed25519"
+          },
+          "verify": "https://agent-registry-mcp.concordium.com/v1/check-badge/JyP9U5NVefUCKSgWKYUFR"
+        },
+        "iss": "https://aauth-testnet.agentcards.site",
+        "sub": "aauth:badge-1546@aauth-testnet.agentcards.site",
+        "jti": "55896190-28d5-44ed-b749-ddd4280c6fb0",
+        "iat": 1795789404,
+        "exp": 1795793004
+      }
+    },
+    {
+      "name": "R10a. agent-4 calls the LOCAL unmodified whoami",
+      "response": {
+        "status": 200,
+        "body": {
+          "iss": "https://aauth-testnet.agentcards.site",
+          "sub": "aauth:badge-1546@aauth-testnet.agentcards.site"
+        }
+      }
+    },
+    {
+      "name": "R10a. verify-concordium on agent-4 token (testnet)",
+      "result": {
+        "status": "confirmed",
+        "network": "ccd:4221332d34e1694168c2a0c0b3fd0f27",
+        "badge": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9U5NVefUCKSgWKYUFR",
+        "tokenId": "1546",
+        "owner": "4VpKv6Dnw1NmW5LjsaChZBpEepALGeGQdDgqgXmvVdz7tGt74h"
+      }
+    },
+    {
+      "name": "R10a. agent-4 without a hint",
+      "status": 403,
+      "body": {
+        "error": "not_eligible",
+        "reason": "not_bound",
+        "registered": false,
+        "badgeActive": false,
+        "detail": "no CIS-8 binding for this key under aauth:agent, ccd:4221332d34e1694168c2a0c0b3fd0f27; if it is registered under another namespace, send a badge hint"
+      }
+    },
+    {
+      "name": "R10c. agent-4 claiming agent-1's badge",
+      "status": 403,
+      "body": {
+        "error": "not_eligible",
+        "reason": "hint_mismatch",
+        "registered": false,
+        "badgeActive": false,
+        "detail": "badge 1533 links a different key"
+      }
+    },
+    {
+      "name": "R10d. agent-4 naming a badge that links a secp256k1 key",
+      "status": 403,
+      "body": {
+        "error": "not_eligible",
+        "reason": "unsupported_key_type",
+        "registered": false,
+        "badgeActive": false,
+        "detail": "badge 1537 links a secp256k1-uncompressed key; only ed25519 keys can sign AAuth requests"
+      }
+    },
+    {
+      "name": "B4. agent-2 tries to enrol at the live provider",
+      "status": 403,
+      "body": {
+        "error": "not_eligible",
+        "reason": "no_badge",
+        "registered": false,
+        "badgeActive": false,
+        "detail": "the key is bound under aauth:agent, but no live badge links it (set the badge external reference to this key)"
+      }
+    },
+    {
+      "name": "B4. agent-3 tries to enrol at the live provider",
+      "status": 403,
+      "body": {
+        "error": "not_eligible",
+        "reason": "cis8_revoked",
+        "registered": false,
+        "badgeActive": true,
+        "detail": "the CIS-8 binding under aauth:agent is revoked"
+      }
+    },
+    {
+      "name": "B4. live token presented with a request signed by a different key (local whoami)",
+      "status": 401,
+      "body": {
+        "error": "signature_verification_failed"
+      },
+      "signatureError": null
+    },
+    {
+      "name": "B4. tampered live token, sub changed, original signature (local whoami)",
+      "status": 401,
+      "body": {
+        "error": "agent_token verification failed: signature verification failed"
+      },
+      "signatureError": null
+    },
+    {
+      "name": "B7. verify-concordium on the live token (testnet)",
+      "result": {
+        "status": "confirmed",
+        "network": "ccd:4221332d34e1694168c2a0c0b3fd0f27",
+        "badge": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9YfLGckndkUdEUNxGb",
+        "tokenId": "1533",
+        "owner": "4VpKv6Dnw1NmW5LjsaChZBpEepALGeGQdDgqgXmvVdz7tGt74h"
+      }
+    }
+  ],
+  "B3": true,
+  "R10a": true,
+  "B7": true
+}

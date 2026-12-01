@@ -1,0 +1,16 @@
+{
+  "mode": "expired",
+  "provider": "https://aauth-testnet.agentcards.site",
+  "at": "2026-11-27T14:24:50.482Z",
+  "steps": [
+    {
+      "name": "B4. expired live token (validly signed by the live provider, exp passed) — local whoami",
+      "exp": "2026-11-27T14:23:21.000Z",
+      "status": 401,
+      "body": {
+        "error": "agent_token expired"
+      },
+      "signatureError": null
+    }
+  ]
+}
